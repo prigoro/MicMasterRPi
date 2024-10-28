@@ -5,6 +5,7 @@
 
 #include "../lvgl/lvgl.h"
 #include "lang_en.h"
+#include "main.h"
 
 #define SCREEN_WIDTH 800
 #define SCREEN_HEIGHT 480
