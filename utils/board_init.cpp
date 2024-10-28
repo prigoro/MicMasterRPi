@@ -16,7 +16,7 @@ static const char * getenv_default(const char * name, const char * dflt)
 void lv_linux_disp_init(void)
 {
     const char * device = getenv_default("LV_LINUX_FBDEV_DEVICE", "/dev/fb0");
-    disp = lv_linux_fbdev_create();
+    disp                = lv_linux_fbdev_create();
 
     lv_linux_fbdev_set_file(disp, device);
 }
@@ -63,7 +63,7 @@ void lv_linux_disp_init(void)
 
 void lv_linux_touch_init(void)
 {
-    lv_indev_t *touch = lv_evdev_create(LV_INDEV_TYPE_POINTER, "/dev/input/event4");
+    lv_indev_t * touch = lv_evdev_create(LV_INDEV_TYPE_POINTER, "/dev/input/event4");
     lv_indev_set_display(touch, disp);
 
     // lv_indev_t * indev = lv_indev_create();
@@ -76,6 +76,37 @@ void lv_linux_touch_init(void)
     //     perror("Unable to open /dev/input/event4");
     // }
 }
+
+// ---------------------------- Led Init ----------------------------
+
+// void led_start()
+// {
+//     if(ws2811_init(&ledstring) != WS2811_SUCCESS) {
+//         // std::cerr << "Failed to initialize LED strip" << std::endl;
+//     }
+// }
+
+// void set_led_color(int index, uint8_t red, uint8_t green, uint8_t blue)
+// {
+//     // Устанавливаем цвет светодиода по индексу (0 до LED_COUNT - 1)
+//     if(index >= 0 && index < LED_COUNT) {
+//         ledstring.channel[0].leds[index] = (red << 16) | (green << 8) | blue;
+//     }
+// }
+
+// void show()
+// {
+//     // Обновляем светодиоды, чтобы изменения вступили в силу
+//     ws2811_render(&ledstring);
+// }
+
+// extern void fill_led(uint8_t red, uint8_t green, uint8_t blue)
+// {
+//     for(int i = 0; i < LED_COUNT; ++i) {
+//         set_led_color(i, red, green, blue); // Красный цвет
+//     }
+//     show();
+// }
 
 #ifdef __cplusplus
 }

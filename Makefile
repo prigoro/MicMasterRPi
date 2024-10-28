@@ -10,8 +10,14 @@ WARNINGS        := -Wall -Wshadow -Wundef -Wmissing-prototypes -Wno-discarded-qu
                    -Wshift-negative-value -Wstack-usage=2048 -Wno-unused-value
 CFLAGS          ?= -O3 -g0 -I$(LVGL_DIR)/ -I/path/to/headers $(WARNINGS) -std=gnu99  # Флаги для C
 CXXFLAGS        ?= -O3 -g0 -I$(LVGL_DIR)/ -I/path/to/headers $(WARNINGS) -std=c++11  # Флаги для C++
+CXXFLAGS 		+= -I/ihor/local/include
 
 LDFLAGS         ?= -lm
+# LDFLAGS 		+= -lbcm_host
+LDFLAGS 		+= -L/opt/vc/lib -lbcm_host -lbcm2835
+
+# LDFLAGS         ?= -lm -L/opt/vc/lib -lbcm_host -lwiringPi
+
 BIN             = main
 BUILD_DIR       = ./build
 BUILD_OBJ_DIR   = $(BUILD_DIR)/obj
@@ -24,19 +30,36 @@ bindir          ?= $(prefix)/bin
 MAINSRC         = ./main.cpp
 DRIVERSRC       = ./utils/board_init.cpp
 GUISRC          = ./gui/gui.cpp 
+WS281X_SRC      = ./rpi_ws281x/ws2811.c  # Путь к исходному файлу библиотеки
+WS281X_mailbox_SRC      = ./rpi_ws281x/mailbox.c 
+WS281X_pwm_SRC      = ./rpi_ws281x/pwm.c 
+WS281X_dma_SRC      = ./rpi_ws281x/dma.c 
+WS281X_rpihw_SRC      = ./rpi_ws281x/rpihw.c 
+WS281X_pcm_SRC      = ./rpi_ws281x/pcm.c 
+
+
+
+
 
 include $(LVGL_DIR)/lvgl/lvgl.mk
 
 # Cписки для C и C++ исходников
+C_LYBS        = $(WS281X_SRC) $(WS281X_mailbox_SRC) $(WS281X_pwm_SRC) $(WS281X_dma_SRC) $(WS281X_rpihw_SRC) $(WS281X_pcm_SRC)
 CPP_SRCS        = $(MAINSRC) $(DRIVERSRC) $(GUISRC)
 
 OBJEXT          ?= .o
 
 # Создаем списки объектных файлов с правильными путями
+C_LYBS_OBJS  	= $(addprefix $(BUILD_OBJ_DIR)/, $(C_LYBS:.c=$(OBJEXT)))
 COBJS           = $(addprefix $(BUILD_OBJ_DIR)/, $(CSRCS:.c=$(OBJEXT)))
 CPP_OBJS        = $(addprefix $(BUILD_OBJ_DIR)/, $(CPP_SRCS:.cpp=$(OBJEXT)))
+WS281X_OBJS     = $(BUILD_OBJ_DIR)/ws2811.o
+# WS281X_mailbox_OBJS     = $(BUILD_OBJ_DIR)/mailbox.o
 
-OBJS            = $(COBJS) $(CPP_OBJS)
+
+# OBJS            = $(COBJS) $(CPP_OBJS)
+OBJS            = $(COBJS) $(CPP_OBJS) $(C_LYBS_OBJS) 
+
 
 # Правила компиляции для C и C++ файлов
 $(BUILD_OBJ_DIR)/%.o: %.c

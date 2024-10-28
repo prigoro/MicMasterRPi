@@ -233,7 +233,7 @@ MessageBox gui_box_message;
 void cb_micsList_btnRescan(lv_event_t * e)
 {
     gui_box_message.Open("Title", "Lorem ipsum dolor sit amet, \nconsectetur adipiscing elit, sed \nndo eiusmod tempor "
-                                  "incididunt \nut labore et dolore magna aliqua. ");
+                                  "incididunt \nut labore et dolore magna aliqua. ");                     
 }
 void cb_micsList_btnAction(lv_event_t * e)
 {
