@@ -33,7 +33,7 @@ int main(void)
 
     gui_screen_MicsList.Open();
 
-    gui_box_message.Open("WELCOME", "This is the MicMaster system!");
+    gui_box_message.Open("WELCOME", "This is the MicMaster system!"); //sdf1sdf
 
     /*Handle LVGL tasks*/
     while(1) {
