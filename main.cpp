@@ -13,7 +13,7 @@ std::atomic<bool> lvglRunning(true);
 #define LED_PIN 10 // Пин, к которому подключена лента (используйте GPIO18 для PWM)
 #define LED_FREQ 800000                 // Частота сигнала PWM
 #define LED_DMA 10                      // DMA канал (можно оставить 10)
-#define LED_BRIGHTNESS 255              // Яркость светодиодов (0-255)
+#define LED_BRIGHTNESS 100              // Яркость светодиодов (0-255)
 #define LED_STRIP_TYPE WS2811_STRIP_GRB // Тип светодиодов (WS2812 обычно GRB)
 
 // LVGL
