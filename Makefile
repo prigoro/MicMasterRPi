@@ -30,12 +30,15 @@ bindir          ?= $(prefix)/bin
 MAINSRC         = ./main.cpp
 DRIVERSRC       = ./utils/board_init.cpp
 GUISRC          = ./gui/gui.cpp 
-WS281X_SRC      = ./rpi_ws281x/ws2811.c  # Путь к исходному файлу библиотеки
-WS281X_mailbox_SRC      = ./rpi_ws281x/mailbox.c 
+WS281X_SRC      = ./rpi_ws281x/ws2811.c  
+WS281X_mailbox_SRC  = ./rpi_ws281x/mailbox.c 
 WS281X_pwm_SRC      = ./rpi_ws281x/pwm.c 
 WS281X_dma_SRC      = ./rpi_ws281x/dma.c 
-WS281X_rpihw_SRC      = ./rpi_ws281x/rpihw.c 
+WS281X_rpihw_SRC    = ./rpi_ws281x/rpihw.c 
 WS281X_pcm_SRC      = ./rpi_ws281x/pcm.c 
+
+UTILS_LEDDRV_SRC    = ./utils/Led_driver.cpp 
+
 
 
 
@@ -45,7 +48,7 @@ include $(LVGL_DIR)/lvgl/lvgl.mk
 
 # Cписки для C и C++ исходников
 C_LYBS        = $(WS281X_SRC) $(WS281X_mailbox_SRC) $(WS281X_pwm_SRC) $(WS281X_dma_SRC) $(WS281X_rpihw_SRC) $(WS281X_pcm_SRC)
-CPP_SRCS        = $(MAINSRC) $(DRIVERSRC) $(GUISRC)
+CPP_SRCS        = $(MAINSRC) $(DRIVERSRC) $(GUISRC) $(UTILS_LEDDRV_SRC)
 
 OBJEXT          ?= .o
 

@@ -13,7 +13,8 @@
 #include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <rpi_ws281x/ws2811.h>
+#include <unistd.h>
+// #include <rpi_ws281x/ws2811.h>
 #include <thread>
 #include <mutex>
 #include <atomic>
@@ -24,6 +25,7 @@
 // #include <wiringPi.h>
 
 #include "utils/board_init.h"
+#include "utils/Led_driver.h"
 #include "gui/gui.h"
 
 #ifdef __cplusplus
@@ -31,10 +33,6 @@ extern "C" {
 #endif
 
 
-// Объявление функции
-void fill_led(uint8_t red, uint8_t green, uint8_t blue);
-void fillLedThread(uint8_t red, uint8_t green, uint8_t blue);
-void updateColor(uint8_t r, uint8_t g, uint8_t b);
 
 #ifdef __cplusplus
 }

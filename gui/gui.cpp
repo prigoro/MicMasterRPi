@@ -234,17 +234,19 @@ void cb_micsList_btnRescan(lv_event_t * e)
 {
     gui_box_message.Open("Title", "Lorem ipsum dolor sit amet, \nconsectetur adipiscing elit, sed \nndo eiusmod tempor "
                                   "incididunt \nut labore et dolore magna aliqua. ");
-    updateColor(0, 0, 5);
+    // updateColor(0, 0, 5);
 }
 void cb_micsList_btnAction(lv_event_t * e)
 {
     gui_screen_Actions.Open();
-    updateColor(0, 5, 0);
+    // updateColor(0, 5, 0);
+    led_spinner_stop();
 }
 void cb_micsList_btnPresets(lv_event_t * e)
 {
     gui_screen_Presets.Open();
-    updateColor(5, 0, 0);
+    // updateColor(5, 0, 0);
+    led_spinner_run();
 }
 void cb_micsList_btnSettingd(lv_event_t * e)
 {
