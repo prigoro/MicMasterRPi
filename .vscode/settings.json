@@ -57,6 +57,10 @@
         "thread": "cpp",
         "cinttypes": "cpp",
         "typeinfo": "cpp",
-        "iostream": "cpp"
+        "iostream": "cpp",
+        "charconv": "cpp",
+        "codecvt": "cpp",
+        "iomanip": "cpp",
+        "future": "cpp"
     }
 }

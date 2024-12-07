@@ -4,17 +4,21 @@
 extern "C" {
 #endif
 
+#define LOG_TAG "main.cpp"
+
 // LVGL
+std::mutex lv_mutex;
 
 void lvglTimerHandlerThread()
 {
     std::thread([]() {
-        std::cout << "[INFO] Starting LVGL timer handler thread." << std::endl;
+        LOG.INFO(LOG_TAG, "Starting LVGL timer handler thread.");
         while(true) {
+            // std::lock_guard<std::mutex> lock(lv_mutex);
             lv_timer_handler();
             usleep(5000);
         }
-        std::cout << "[INFO] LVGL timer handler thread stopped." << std::endl;
+        LOG.INFO(LOG_TAG, "LVGL timer handler thread stopped.");
     }).detach();
 }
 
@@ -31,25 +35,18 @@ int main(void)
 
     lv_linux_disp_init();
     lv_linux_touch_init();
-    std::cout << "1 " << std::endl;
 
     led_run();
-    std::cout << "2 " << std::endl;
-
-    // led_test();
-
-    led_spinner();
-
-    std::cout << "3 " << std::endl;
 
     gui_style_init();
-    std::cout << "4 " << std::endl;
 
     gui_screen_MicsList.Open();
 
     gui_box_message.Open("WELCOME", "This is the MicMaster system!"); // sdf1sdf
 
     lvglTimerHandlerThread();
+
+    // as5600_run();
 
     while(1) {
     }

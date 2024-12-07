@@ -4,17 +4,21 @@
 extern "C" {
 #endif
 
+#define LOG_TAG "gui.cpp"
+
 // Main GUI Styles
 lv_style_t font_42;
 lv_style_t font_18;
 lv_style_t style_all_btns;
 lv_style_t style_main_btns;
+lv_style_t style_btn_list;
 lv_style_t style_header_wrap;
 lv_style_t style_footer_wrap;
 lv_style_t style_list;
 lv_style_t style_header_buttons;
 lv_style_t style_box_wrapper;
 lv_style_t style_msg_win;
+lv_style_t style_input_win;
 
 /*************************************************
  *                  Helpers
@@ -35,7 +39,7 @@ void gui_style_init()
     lv_style_set_width(&style_all_btns, ALL_BUTTONS_WIDTH);
     lv_style_set_height(&style_all_btns, ALL_BUTTONS_HEIGHT);
     lv_style_set_radius(&style_all_btns, WIDGET_RADIUS);
-    lv_style_set_bg_color(&style_all_btns, BUTTONS_BG);
+    lv_style_set_bg_color(&style_all_btns, lv_color_hex(BUTTONS_BG));
     lv_style_set_text_align(&style_all_btns, LV_TEXT_ALIGN_CENTER);
 
     // Style of main buttons
@@ -43,7 +47,7 @@ void gui_style_init()
     lv_style_set_width(&style_main_btns, MAIN_BUTTONS_WIDTH);
     lv_style_set_height(&style_main_btns, MAIN_BUTTONS_HEIGHT);
     lv_style_set_radius(&style_main_btns, WIDGET_RADIUS);
-    lv_style_set_bg_color(&style_main_btns, BUTTONS_BG);
+    lv_style_set_bg_color(&style_main_btns, lv_color_hex(BUTTONS_BG));
     lv_style_set_text_align(&style_main_btns, LV_TEXT_ALIGN_CENTER);
     lv_style_set_text_line_space(&style_main_btns, 16);
     // lv_style_set_bg_grad_color(&style_main_btns, lv_palette_main(LV_PALETTE_BLUE));
@@ -51,12 +55,28 @@ void gui_style_init()
     // lv_style_set_bg_grad_color(&style_main_btns, lv_palette_main(LV_PALETT));
     // lv_style_set_bg_grad_dir(&style_main_btns, LV_GRAD_DIR_HOR);
 
+    // Style of list
+    lv_style_init(&style_list);
+    lv_style_set_bg_color(&style_list, lv_color_hex(0x000000));
+    lv_style_set_pad_all(&style_list, 0);
+    lv_style_set_border_width(&style_list, 0);
+    lv_style_set_radius(&style_list, 0);
+
+    // Style of list buttons
+    lv_style_init(&style_btn_list);
+    lv_style_set_bg_color(&style_btn_list, lv_color_hex(0x1B1B1B));
+    lv_style_set_border_width(&style_btn_list, 2);
+    lv_style_set_border_color(&style_btn_list, lv_color_black());
+    lv_style_set_width(&style_btn_list, 660);
+    lv_style_set_height(&style_btn_list, 66);
+    lv_style_set_radius(&style_btn_list, WIDGET_RADIUS);
+
     // Style of header
     lv_style_init(&style_header_wrap);
     lv_style_set_width(&style_header_wrap, SCREEN_WIDTH - HEADER_BUTTONS_WIDTH - HEADER_BUTTONS_WIDTH - OBJECT_PADDING);
     lv_style_set_height(&style_header_wrap, SCRN_HEADER_HEIGHT);
     lv_style_set_pad_all(&style_header_wrap, 0);
-    lv_style_set_bg_color(&style_header_wrap, HEADER_BG_GRAY);
+    lv_style_set_bg_color(&style_header_wrap, lv_color_hex(HEADER_BG_GRAY));
     lv_style_set_radius(&style_header_wrap, WIDGET_RADIUS);
     lv_style_set_align(&style_header_wrap, LV_ALIGN_TOP_MID);
 
@@ -65,14 +85,14 @@ void gui_style_init()
     lv_style_set_width(&style_header_buttons, HEADER_BUTTONS_WIDTH);
     lv_style_set_height(&style_header_buttons, SCRN_HEADER_HEIGHT);
     lv_style_set_radius(&style_header_buttons, WIDGET_RADIUS);
-    lv_style_set_bg_color(&style_header_buttons, BUTTONS_BG);
+    lv_style_set_bg_color(&style_header_buttons, lv_color_hex(BUTTONS_BG));
 
     // Style of footer
     lv_style_init(&style_footer_wrap);
     lv_style_set_width(&style_footer_wrap, SCREEN_WIDTH - HEADER_BUTTONS_WIDTH - HEADER_BUTTONS_WIDTH - OBJECT_PADDING);
     lv_style_set_height(&style_footer_wrap, FOOTER_HEIGHT);
     lv_style_set_pad_all(&style_footer_wrap, 0);
-    lv_style_set_bg_color(&style_footer_wrap, HEADER_BG_GRAY);
+    lv_style_set_bg_color(&style_footer_wrap, lv_color_hex(HEADER_BG_GRAY));
     lv_style_set_radius(&style_footer_wrap, WIDGET_RADIUS);
     lv_style_set_border_width(&style_footer_wrap, 4);
     lv_style_set_border_color(&style_footer_wrap, lv_color_hex(0x000000));
@@ -84,16 +104,22 @@ void gui_style_init()
     lv_style_set_height(&style_box_wrapper, lv_pct(100));
     lv_style_set_border_width(&style_box_wrapper, 0);
     lv_style_set_bg_color(&style_box_wrapper, lv_color_hex(0x000000));
-    lv_style_set_bg_opa(&style_box_wrapper, LV_OPA_60);
+    lv_style_set_bg_opa(&style_box_wrapper, LV_OPA_70);
     lv_style_set_radius(&style_box_wrapper, 0);
 
     // Style of popup box
     lv_style_init(&style_msg_win);
     lv_style_set_border_width(&style_msg_win, 1);
-    lv_style_set_border_color(&style_msg_win, WIDGET_BORDER_COLOR);
+    lv_style_set_border_color(&style_msg_win, lv_color_hex(WIDGET_BORDER_COLOR));
     lv_style_set_radius(&style_msg_win, WIDGET_RADIUS);
     lv_style_set_pad_all(&style_msg_win, 0);
     lv_style_set_align(&style_msg_win, LV_ALIGN_CENTER);
+
+    // Style of input Box
+    lv_style_init(&style_input_win);
+    lv_style_set_border_width(&style_input_win, 0);
+    lv_style_set_bg_color(&style_input_win, lv_color_hex(WIN_KEYB_BG_COLOR));
+    lv_style_set_pad_all(&style_input_win, 0);
 }
 
 /*************************************************
@@ -183,6 +209,13 @@ void PopupBox::_Build(const char * message1, const char * message2)
 
         lv_label_set_text(label_msg2, message2);
     }
+    _isOpen = true;
+    LOG.DBG(LOG_TAG, "PopupBox isOpen: %s", _isOpen ? "true" : "false");
+}
+
+bool PopupBox::isOpen()
+{
+    return _isOpen;
 }
 
 void PopupBox::Close()
@@ -190,8 +223,14 @@ void PopupBox::Close()
     if(lv_obj_is_valid(_boxWrapper)) {
         lv_obj_del(_boxWrapper);
     } else {
-        printf("PopupBox.Close() - Can't close, obj is invalid");
+        LOG.ERR(LOG_TAG, "PopupBox.Close() - Can't close, obj is invalid");
     }
+    _isOpen = false;
+    LOG.DBG(LOG_TAG, "PopupBox isOpen: %s", _isOpen ? "true" : "false");
+
+    // ???????????????
+    led_pulsation_stop();
+    // ???????????????
 }
 
 /*************************************************
@@ -201,14 +240,18 @@ void PopupBox::Close()
 void cb_MsgBoxClose(lv_event_t * e)
 {
     gui_box_message.Close();
+    // ???????????????
+    led_pulsation_stop();
+    // ???????????????
 }
 
 MessageBox::MessageBox()
 {}
 
-void MessageBox::Open(const char * message1, const char * message2)
+void MessageBox::Open(const char * message1, const char * message2, bool wrn)
 {
     // printf("MessageBox::Open %s - %s", message1, message2);
+    LOG.FUNC(LOG_TAG, "MessageBox::Open");
 
     _Build(message1, message2);
 
@@ -222,9 +265,197 @@ void MessageBox::Open(const char * message1, const char * message2)
     lv_obj_t * label = lv_label_create(btn);
     lv_obj_center(label);
     lv_label_set_text(label, TEXT_BUTTON_OK);
+
+    // ???????????????
+    if(wrn) {
+        led_pulsation_run(WARNING_COLOR);
+        LOG.DBG(LOG_TAG, "MessageBox::Open - WRN");
+
+    } else {
+        led_pulsation_run();
+    }
+    // ???????????????
 }
 
 MessageBox gui_box_message;
+
+/*************************************************
+ *                  Dialog Box
+ *************************************************/
+
+bool DialogBoxResult = false;
+
+void cb_DlgBoxOk(lv_event_t * e)
+{
+    DialogBoxResult = true;
+    gui_box_dialog.Close();
+}
+
+void cb_DlgBoxCancel(lv_event_t * e)
+{
+    DialogBoxResult = false;
+    gui_box_dialog.Close();
+}
+
+DialogBox::DialogBox()
+{}
+
+void DialogBox::Open(const char * message1, const char * message2)
+{
+    LOG.FUNC(LOG_TAG, "DialogBox::Open: %s - %s", message1, message2);
+
+    _Build(message1, message2);
+
+    // Creating the "Ok" button
+    lv_obj_t * btnOk = lv_btn_create(_boxContent);
+    lv_obj_align(btnOk, LV_ALIGN_BOTTOM_MID, (-ALL_BUTTONS_WIDTH / 2) - (MSG_WIN_PADDING / 2), -MSG_WIN_PADDING);
+
+    lv_obj_add_style(btnOk, &style_all_btns, 0);
+    lv_obj_add_event_cb(btnOk, cb_DlgBoxOk, LV_EVENT_CLICKED, 0);
+
+    lv_obj_t * label = lv_label_create(btnOk);
+    lv_obj_center(label);
+    lv_label_set_text(label, TEXT_BUTTON_OK);
+
+    // Creating the "Cancel" button
+    lv_obj_t * btnCancel = lv_btn_create(_boxContent);
+    lv_obj_align(btnCancel, LV_ALIGN_BOTTOM_MID, (ALL_BUTTONS_WIDTH / 2) + (MSG_WIN_PADDING / 2), -MSG_WIN_PADDING);
+
+    lv_obj_add_style(btnCancel, &style_all_btns, 0);
+    lv_obj_add_event_cb(btnCancel, cb_DlgBoxCancel, LV_EVENT_CLICKED, 0);
+
+    label = lv_label_create(btnCancel);
+    lv_obj_center(label);
+    lv_label_set_text(label, TEXT_BUTTON_CANCEL);
+
+    // ???????????????
+    led_pulsation_run();
+    // ???????????????
+}
+
+bool DialogBox::getResult()
+{
+    return DialogBoxResult;
+}
+
+DialogBox gui_box_dialog;
+
+/*************************************************
+ *                  Input Box
+ *************************************************/
+
+bool InputBoxResult = false;
+
+InputBox::InputBox() {};
+
+void InputBox::Open(const char * title, const char * defaultValue)
+{
+    LOG.FUNC(LOG_TAG, "InputBox::InputBox()");
+    if(lv_obj_is_valid(_inputWin)) {
+        lv_obj_del(_inputWin);
+    }
+
+    _inputWin         = lv_win_create(lv_scr_act());
+    lv_obj_t * header = lv_win_get_header(_inputWin);
+    lv_obj_set_height(header, 0);
+    lv_obj_set_size(_inputWin, lv_pct(100), lv_pct(100));
+
+    lv_obj_t * cont = lv_win_get_content(_inputWin);
+
+    lv_obj_add_style(cont, &style_input_win, 0);
+
+    // Create a header wrapper
+    lv_obj_t * headerWrap = lv_obj_create(cont);
+    lv_obj_add_style(headerWrap, &style_header_wrap, 0);
+
+    // Create a button "Back"
+    lv_obj_t * btnBack = lv_btn_create(cont);
+    lv_obj_add_event_cb(btnBack, cb_InputBoxCancel, LV_EVENT_CLICKED, _inputWin);
+    lv_obj_align(btnBack, LV_ALIGN_TOP_LEFT, 0, 0);
+    lv_obj_add_style(btnBack, &style_header_buttons, 0);
+
+    lv_obj_t * labelBtnBack = lv_label_create(btnBack);
+    lv_label_set_text(labelBtnBack, LV_SYMBOL_LEFT);
+    lv_obj_center(labelBtnBack);
+
+    // Create a inputWin Label
+    lv_obj_t * labelTitle = lv_label_create(headerWrap);
+    lv_obj_align(labelTitle, LV_ALIGN_CENTER, 0, 0);
+    lv_label_set_text(labelTitle, title);
+
+    // Create a button "OK"
+    lv_obj_t * inputWin_btnOK = lv_btn_create(cont);
+    lv_obj_add_event_cb(inputWin_btnOK, cb_InputBoxOk, LV_EVENT_CLICKED, 0);
+    lv_obj_align(inputWin_btnOK, LV_ALIGN_TOP_RIGHT, 0, 0);
+    lv_obj_add_style(inputWin_btnOK, &style_header_buttons, 0);
+    lv_obj_t * labelbtn_OK = lv_label_create(inputWin_btnOK);
+    lv_label_set_text(labelbtn_OK, LV_SYMBOL_OK);
+    lv_obj_center(labelbtn_OK);
+
+    // Create text area
+    _inputWin_textArea = lv_textarea_create(cont);
+    lv_textarea_set_one_line(_inputWin_textArea, true);
+    lv_textarea_set_password_mode(_inputWin_textArea, false);
+    lv_obj_set_width(_inputWin_textArea, lv_pct(50));
+    lv_textarea_set_max_length(_inputWin_textArea, INPUT_BOX_MAX_CHARS);
+    lv_obj_add_event_cb(_inputWin_textArea, cb_InputBoxOk, LV_EVENT_READY, 0);
+    lv_obj_add_state(_inputWin_textArea, LV_STATE_FOCUSED); // To be sure the cursor is visible
+    lv_obj_align(_inputWin_textArea, LV_ALIGN_TOP_MID, 0, 150);
+    lv_textarea_set_text(_inputWin_textArea, defaultValue);
+
+    // Create a keyboard
+    lv_obj_t * kb = lv_keyboard_create(cont);
+    lv_obj_align(kb, LV_ALIGN_BOTTOM_MID, 0, 0);
+    lv_keyboard_set_textarea(kb, _inputWin_textArea); // Focus it on one of the text areas to start
+
+    // ???????????????
+    led_pulsation_run();
+    // ???????????????
+
+    _isOpen = true;
+}
+
+const char * InputBox::GetText()
+{
+    return _resultStr;
+}
+
+bool InputBox::isOpen()
+{
+    return _isOpen;
+}
+
+void InputBox::Close()
+{
+    if(lv_obj_is_valid(_inputWin)) {
+        std::strcpy(_resultStr, lv_textarea_get_text(_inputWin_textArea));
+        // ???????????????
+        led_pulsation_stop();
+        // ???????????????
+        lv_obj_del(_inputWin);
+    } else {
+        LOG.ERR(LOG_TAG, "InputBox.Close() - Can't close, obj is invalid");
+    }
+    _isOpen = false;
+}
+
+bool InputBox::getResult()
+{
+    return InputBoxResult;
+}
+
+InputBox gui_box_input;
+
+void cb_InputBoxCancel(lv_event_t * e)
+{
+    gui_box_input.Close();
+    InputBoxResult = false;
+}
+void cb_InputBoxOk(lv_event_t * e)
+{
+    gui_box_input.Close();
+    InputBoxResult = true;
+}
 
 /*************************************************
  *              Screen Recievers List
@@ -234,19 +465,16 @@ void cb_micsList_btnRescan(lv_event_t * e)
 {
     gui_box_message.Open("Title", "Lorem ipsum dolor sit amet, \nconsectetur adipiscing elit, sed \nndo eiusmod tempor "
                                   "incididunt \nut labore et dolore magna aliqua. ");
-    // updateColor(0, 0, 5);
 }
 void cb_micsList_btnAction(lv_event_t * e)
 {
     gui_screen_Actions.Open();
-    // updateColor(0, 5, 0);
-    led_spinner_stop();
+    led_spinner_run(BUTTONS_BG, 0x000000);
 }
 void cb_micsList_btnPresets(lv_event_t * e)
 {
     gui_screen_Presets.Open();
-    // updateColor(5, 0, 0);
-    led_spinner_run();
+    led_spinner_stop();
 }
 void cb_micsList_btnSettingd(lv_event_t * e)
 {
@@ -259,6 +487,10 @@ ScreenMicsList::ScreenMicsList()
 {}
 void ScreenMicsList::Open()
 {
+    // ????????????????????????
+    led_fill_color(BUTTONS_BG);
+    // ????????????????????????
+
     lv_obj_t * currentScr = lv_scr_act();
     if(lv_obj_is_valid(currentScr)) {
         lv_obj_del(currentScr);
@@ -332,6 +564,10 @@ void cb_actions_btnCancel(lv_event_t * e)
 ScreenActions::ScreenActions() {};
 void ScreenActions::Open()
 {
+    // ????????????????????????
+    led_fill_color(BUTTONS_BG);
+    // ????????????????????????
+
     lv_obj_t * currentScr = lv_scr_act();
     if(lv_obj_is_valid(currentScr)) {
         lv_obj_del(currentScr);
@@ -403,135 +639,58 @@ void ScreenActions::Open()
 ScreenActions gui_screen_Actions;
 
 /*************************************************
- *                  Screen Presets
+ *                  Screen Projects
  *************************************************/
 
-void cb_presets_btnBack(lv_event_t * e)
-{
-    gui_screen_MicsList.Open();
-}
-
-void cb_presets_BtnSave(lv_event_t * e)
-{
-    gui_box_message.Open("Title", "Lorem ipsum dolor sit amet, \nconsectetur adipiscing elit, sed \nndo eiusmod tempor "
-                                  "incididunt \nut labore et dolore magna aliqua. ");
-}
-void cb_presets_BtnNewFolder(lv_event_t * e)
-{}
-void cb_presets_BtnDelete(lv_event_t * e)
-{}
-
-ScreenPresets::ScreenPresets() {};
-
-void ScreenPresets::Open()
-{
-    lv_obj_t * currentScr = lv_scr_act();
-    if(lv_obj_is_valid(currentScr)) {
-        lv_obj_del(currentScr);
-    }
-
-    lv_obj_t * targetScr = lv_obj_create(NULL);
-
-    // Creating a button "Back"
-    lv_obj_t * btnBack = lv_btn_create(targetScr);
-    lv_obj_add_event_cb(btnBack, cb_presets_btnBack, LV_EVENT_CLICKED, NULL);
-    lv_obj_align(btnBack, LV_ALIGN_TOP_LEFT, 0, 0);
-    lv_obj_add_style(btnBack, &style_header_buttons, 0);
-
-    lv_obj_t * labelbtnBack = lv_label_create(btnBack);
-    lv_label_set_text(labelbtnBack, LV_SYMBOL_LEFT);
-    lv_obj_center(labelbtnBack);
-
-    // Creating a header wrapper
-    lv_obj_t * gui_headerWrap = lv_obj_create(targetScr);
-    lv_obj_add_style(gui_headerWrap, &style_header_wrap, 0);
-    lv_obj_set_width(gui_headerWrap, SCREEN_WIDTH - HEADER_BUTTONS_WIDTH - MAIN_BUTTONS_WIDTH - OBJECT_PADDING);
-    lv_obj_align_to(gui_headerWrap, btnBack, LV_ALIGN_OUT_RIGHT_MID, OBJECT_PADDING / 2, 0);
-
-    // label - Preset Name
-    _LabelPresetName = lv_label_create(gui_headerWrap);
-    lv_obj_align(_LabelPresetName, LV_ALIGN_CENTER, 0, 0);
-
-    // Creating a list of presets
-    _listOfFiles = lv_list_create(targetScr);
-    lv_obj_set_size(_listOfFiles, SCREEN_WIDTH - MAIN_BUTTONS_WIDTH - OBJECT_PADDING,
-                    SCREEN_HEIGHT - SCRN_HEADER_HEIGHT - FOOTER_HEIGHT - OBJECT_PADDING * 2);
-    lv_obj_align_to(_listOfFiles, btnBack, LV_ALIGN_OUT_BOTTOM_LEFT, 0, OBJECT_PADDING);
-
-    lv_obj_add_style(_listOfFiles, &style_list, 0);
-    lv_obj_add_flag(_listOfFiles, LV_OBJ_FLAG_SCROLL_MOMENTUM);
-
-    // Button "Save"
-    lv_obj_t * btn_preset_new = lv_btn_create(targetScr);
-    lv_obj_align(btn_preset_new, LV_ALIGN_TOP_RIGHT, 0, 0);
-    lv_obj_add_event_cb(btn_preset_new, cb_presets_BtnSave, LV_EVENT_CLICKED, NULL);
-    lv_obj_add_style(btn_preset_new, &style_main_btns, 0);
-
-    lv_obj_t * label = lv_label_create(btn_preset_new);
-    lv_obj_center(label);
-    lv_label_set_text(label, LV_SYMBOL_SAVE TEXT_SCR_PRESETS_BTN_SAVE);
-
-    // Button "New Folder"
-    lv_obj_t * btn_preset_newFolder = lv_btn_create(targetScr);
-    lv_obj_align_to(btn_preset_newFolder, btn_preset_new, LV_ALIGN_OUT_BOTTOM_LEFT, 0, OBJECT_PADDING);
-    lv_obj_add_event_cb(btn_preset_newFolder, cb_presets_BtnNewFolder, LV_EVENT_CLICKED, NULL);
-    lv_obj_add_style(btn_preset_newFolder, &style_main_btns, 0);
-
-    label = lv_label_create(btn_preset_newFolder);
-    lv_obj_center(label);
-    lv_label_set_text(label, LV_SYMBOL_DIRECTORY TEXT_SCR_PRESETS_BTN_NEW_FOLDER);
-
-    // Button "Delete"
-    lv_obj_t * btn_preset_delete = lv_btn_create(targetScr);
-    lv_obj_align_to(btn_preset_delete, btn_preset_newFolder, LV_ALIGN_OUT_BOTTOM_LEFT, 0, OBJECT_PADDING);
-    lv_obj_add_event_cb(btn_preset_delete, cb_presets_BtnDelete, LV_EVENT_CLICKED, NULL);
-    lv_obj_add_style(btn_preset_delete, &style_main_btns, 0);
-    // lv_obj_add_state(btn_preset_delete, LV_STATE_DISABLED);
-
-    label = lv_label_create(btn_preset_delete);
-    lv_obj_center(label);
-    lv_label_set_text(label, LV_SYMBOL_TRASH TEXT_SCR_PRESETS_BTN_DELETE);
-
-    // Button "Reserved"
-    lv_obj_t * btn_preset_Reserved = lv_btn_create(targetScr);
-    lv_obj_align_to(btn_preset_Reserved, btn_preset_delete, LV_ALIGN_OUT_BOTTOM_LEFT, 0, OBJECT_PADDING);
-    lv_obj_add_style(btn_preset_Reserved, &style_main_btns, 0);
-
-    label = lv_label_create(btn_preset_Reserved);
-    lv_obj_center(label);
-    lv_label_set_text(label, LV_SYMBOL_SD_CARD TEXT_SCR_PRESETS_BTN_RESERVED);
-
-    // Creating a footer wrapper
-    lv_obj_t * gui_footerWrap = lv_obj_create(targetScr);
-    lv_obj_add_style(gui_footerWrap, &style_footer_wrap, 0);
-    lv_obj_set_width(gui_footerWrap, SCREEN_WIDTH - MAIN_BUTTONS_WIDTH - OBJECT_PADDING);
-    lv_obj_align_to(gui_footerWrap, _listOfFiles, LV_ALIGN_OUT_BOTTOM_LEFT, 0, 0);
-
-    _LabelPath = lv_label_create(gui_footerWrap);
-    lv_obj_add_style(_LabelPath, &font_18, 0);
-    lv_obj_align(_LabelPath, LV_ALIGN_LEFT_MID, OBJECT_PADDING * 4, 0);
-    lv_obj_center(_LabelPath);
-    lv_label_set_text(_LabelPath, "File path");
-
-    // Load target screen
-    lv_scr_load(targetScr);
-}
-
-ScreenPresets gui_screen_Presets;
+// ScreenPresets gui_screen_Presets;
 
 /*************************************************
  *                  Screen Settings
  *************************************************/
 
+lv_obj_t * glset_siderBrightnes;
+
+auto cb_settings_encoder = [](int angle, bool direction) {
+    LOG.FUNC(LOG_TAG, "cb_settings_encoder");
+    LOG.DBG(LOG_TAG, "Encoder Angle: %d", angle);
+    int led_br = led_get_brightness();
+
+    if(direction && led_br < LED_MAX_BRIGHTNESS) {
+        LOG.DBG(LOG_TAG, "Encoder direction: +");
+        led_set_brightness(led_br + 1);
+    }
+
+    if(!direction && led_br > LED_MIN_BRIGHTNESS) {
+        LOG.DBG(LOG_TAG, "Encoder direction: -");
+        led_set_brightness(led_br - 1);
+    }
+
+    lv_async_call([](void * param) { lv_slider_set_value(glset_siderBrightnes, led_get_brightness(), LV_ANIM_OFF); },
+                  nullptr);
+};
+
 void cb_settings_btnBack(lv_event_t * e)
 {
+    encoder.stop();
     gui_screen_MicsList.Open();
+}
+
+void cb_SliderBrightnes(lv_event_t * e)
+{
+    led_set_brightness(lv_slider_get_value(glset_siderBrightnes));
 }
 
 ScreenSettings::ScreenSettings()
 {}
+
 void ScreenSettings::Open()
 {
+    // ????????????????????????
+    led_fill_color(BUTTONS_BG);
+    led_pulsation_stop();
+    encoder.run(cb_settings_encoder);
+    // ????????????????????????
+
     lv_obj_t * currentScr = lv_scr_act();
     if(lv_obj_is_valid(currentScr)) {
         lv_obj_del(currentScr);
@@ -558,11 +717,11 @@ void ScreenSettings::Open()
     lv_label_set_text(label, TEXT_SCR_SETTINHS_SLIDER_BRIGHT_TITLE);
 
     // Creating a slider "Display Brightnes"
-    lv_obj_t * glset_siderBrightnes = lv_slider_create(targetScr);
-    lv_slider_set_range(glset_siderBrightnes, 20, 254);
-    lv_slider_set_value(glset_siderBrightnes, 254, LV_ANIM_OFF);
+    glset_siderBrightnes = lv_slider_create(targetScr);
+    lv_slider_set_range(glset_siderBrightnes, LED_MIN_BRIGHTNESS, LED_MAX_BRIGHTNESS);
+    lv_slider_set_value(glset_siderBrightnes, led_get_brightness(), LV_ANIM_OFF);
     lv_obj_set_width(glset_siderBrightnes, 580);
-    // lv_obj_add_event_cb(glset_siderBrightnes, cb_SliderBrightnes, LV_EVENT_VALUE_CHANGED, NULL);
+    lv_obj_add_event_cb(glset_siderBrightnes, cb_SliderBrightnes, LV_EVENT_VALUE_CHANGED, NULL);
     lv_obj_align(glset_siderBrightnes, LV_ALIGN_CENTER, 0, 20);
 
     // Load target screen

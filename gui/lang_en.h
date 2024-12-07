@@ -20,11 +20,25 @@
 #define TEXT_SCR_ACTIONS_CHB_RESET_WIDTH "Reset Width"
 #define TEXT_SCR_ACTIONS_CHB_RESET_MIDI "Disable MIDI"
 
-// Screen "Presets"
+// Screen "Projects"
 #define TEXT_SCR_PRESETS_BTN_SAVE "\nSave"
 #define TEXT_SCR_PRESETS_BTN_NEW_FOLDER "\nNew Fold"
 #define TEXT_SCR_PRESETS_BTN_DELETE "\nDelete"
 #define TEXT_SCR_PRESETS_BTN_RESERVED "\nReserved"
+#define TEXT_SCR_PRESETS_INPUT_BOX_NEW_FILE_TITLE "Enter file name"
+#define TEXT_SCR_PRESETS_INPUT_BOX_NEW_DIR_TITLE "Enter directory name"
+#define TEXT_SCR_PRESETS_DEFAULT_FILE_NAME "My Project"
+#define TEXT_SCR_PRESETS_DEFAULT_DIR_NAME "My Song"
+#define TEXT_SCR_PRESETS_BOX_TITLE_DELETE "Delete"
+#define TEXT_SCR_PRESETS_BOX_MESSAGE_DELETE "You realy want delete selected items?"
+#define TEXT_SCR_PRESETS_BOX_TITLE_ERROR "Error!"
+#define TEXT_SCR_PRESETS_BOX_MESSAGE_ERROR "Filesystem error!"
+
+
+
+
+
+
 
 // Screen "Settings"
 #define TEXT_SCR_SETTINGS_TITLE "Main Settings"
