@@ -61,6 +61,7 @@
         "charconv": "cpp",
         "codecvt": "cpp",
         "iomanip": "cpp",
-        "future": "cpp"
+        "future": "cpp",
+        "filesystem": "cpp"
     }
 }

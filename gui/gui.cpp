@@ -463,8 +463,10 @@ void cb_InputBoxOk(lv_event_t * e)
 
 void cb_micsList_btnRescan(lv_event_t * e)
 {
-    gui_box_message.Open("Title", "Lorem ipsum dolor sit amet, \nconsectetur adipiscing elit, sed \nndo eiusmod tempor "
-                                  "incididunt \nut labore et dolore magna aliqua. ");
+    // gui_box_message.Open("Title", "Lorem ipsum dolor sit amet, \nconsectetur adipiscing elit, sed \nndo eiusmod tempor "
+    //                               "incididunt \nut labore et dolore magna aliqua. ");
+
+    gui_T1_interface.Open();
 }
 void cb_micsList_btnAction(lv_event_t * e)
 {
@@ -650,17 +652,20 @@ ScreenActions gui_screen_Actions;
 
 lv_obj_t * glset_siderBrightnes;
 
-auto cb_settings_encoder = [](int angle, bool direction) {
+auto cb_settings_encoder = [](int angle, int enc_iterator) {
     LOG.FUNC(LOG_TAG, "cb_settings_encoder");
     LOG.DBG(LOG_TAG, "Encoder Angle: %d", angle);
-    int led_br = led_get_brightness();
+    LOG.DBG(LOG_TAG, "Encoder enc_iterator: %d", enc_iterator);
 
-    if(direction && led_br < LED_MAX_BRIGHTNESS) {
+    int led_br = led_get_brightness();
+    led_br = led_br + enc_iterator;
+
+    if(led_br < LED_MAX_BRIGHTNESS) {
         LOG.DBG(LOG_TAG, "Encoder direction: +");
         led_set_brightness(led_br + 1);
     }
 
-    if(!direction && led_br > LED_MIN_BRIGHTNESS) {
+    if(!led_br > LED_MIN_BRIGHTNESS) {
         LOG.DBG(LOG_TAG, "Encoder direction: -");
         led_set_brightness(led_br - 1);
     }

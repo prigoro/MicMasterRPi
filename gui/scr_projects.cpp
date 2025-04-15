@@ -283,6 +283,9 @@ void delete_file_th()
 
                         reult_message = reult_message + message + "\n";
                         // LOG.DBG(LOG_TAG, "reult_message: %s", reult_message.c_str());
+
+                        // Открываем сообщение на GUI
+                        gui_box_message.Open(title.c_str(), reult_message.c_str(), true);
                     }
                 }
             }
@@ -292,8 +295,7 @@ void delete_file_th()
             LOG.DBG(LOG_TAG, "gui_box_dialog.getResult(): false");
             return;
         }
-        // Открываем сообщение на GUI
-        gui_box_message.Open(title.c_str(), reult_message.c_str(), true);
+
 
         // Refresh files list
         list_files_and_directories(current_path, &vectFilesList);

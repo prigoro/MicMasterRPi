@@ -35,6 +35,7 @@
 #include "gui/scr_projects.h"
 
 #include "gui/gui.h"
+#include "gui/gui_type1.h"
 
 
 #ifdef __cplusplus

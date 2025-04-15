@@ -5,13 +5,7 @@
 extern "C" {
 #endif
 
-// #define AS5600_I2C_ADDR 0x36
-// #define ANGLE_MSB_REG 0x0E
-// #define ANGLE_LSB_REG 0x0F
-// #define CONF_REG 0x07
-
-// #define HYSTERESIS_MODE 1 // Possible values: 0 (OFF), 1 (1 LSB), 2 (2 LSBs), 3 (3 LSBs)
-// #define MEDIAN_WINDOW 5
+#define LOG_TAG "as5600_driver.cpp"
 
 void Encoder::_as5600_run()
 {
@@ -66,11 +60,11 @@ float Encoder::_readAngle(int file)
     // Читаем MSB (0x0E)
     buf[0] = ANGLE_MSB_REG;
     if(write(file, buf, 1) != 1) {
-        std::cerr << "Ошибка записи в регистр MSB." << std::endl;
+        LOG.ERR(LOG_TAG, "Ошибка записи в регистр MSB.");
         return -1;
     }
     if(read(file, buf, 1) != 1) {
-        std::cerr << "Ошибка чтения регистра MSB." << std::endl;
+        LOG.ERR(LOG_TAG, "Ошибка чтения регистра MSB.");
         return -1;
     }
     uint8_t msb = buf[0];
@@ -78,11 +72,11 @@ float Encoder::_readAngle(int file)
     // Читаем LSB (0x0F)
     buf[0] = ANGLE_LSB_REG;
     if(write(file, buf, 1) != 1) {
-        std::cerr << "Ошибка записи в регистр LSB." << std::endl;
+        LOG.ERR(LOG_TAG, "Ошибка записи в регистр LSB.");
         return -1;
     }
     if(read(file, buf, 1) != 1) {
-        std::cerr << "Ошибка чтения регистра LSB." << std::endl;
+        LOG.ERR(LOG_TAG, "Ошибка чтения регистра LSB.");
         return -1;
     }
     uint8_t lsb = buf[0];
@@ -93,14 +87,6 @@ float Encoder::_readAngle(int file)
     // Преобразуем в градусы
     float angle_degrees = (angle_raw / 4096.0) * 360.0;
 
-    // std::cout << "[INFO] AS5600 angle_degrees:" << angle_degrees << std::endl;
-    // std::cout << "[INFO] AS5600 angle_degrees:" << round(angle_degrees * 10) / 10.0 << std::endl;
-    // std::cout << "[INFO] AS5600 angle_degrees:" << round(angle_degrees) << std::endl;
-
-    // Округляем до 1 знака после запятой
-    // return std::round(angle_degrees * 10) / 10.0;
-
-    // Округляем до 0 знака после запятой
     return std::round(angle_degrees);
 }
 
@@ -134,7 +120,7 @@ Encoder::~Encoder()
     std::cout << "[INFO] Encoder object destroyed and thread stopped." << std::endl;
 }
 
-void Encoder::run(std::function<void(int, bool)> callback)
+void Encoder::run(std::function<void(int, int)> callback)
 {
     std::lock_guard<std::mutex> lock(thread_mutex); // Синхронизация доступа
 
@@ -158,14 +144,24 @@ void Encoder::run(std::function<void(int, bool)> callback)
             return;
         }
 
-        while(!stop_thread) { // Проверяем флаг остановки
+        while(!stop_thread) {
             float angle = _readAngle(_as5600_file);
             if(angle >= 0 && angle != old_angle) {
-                bool direction = angle > old_angle;
-                callback(static_cast<int>(angle), direction); // Вызываем колбэк
+                int new_angle = static_cast<int>(angle);
+                int old       = static_cast<int>(old_angle);
+                int diff      = new_angle - old;
+
+                // Обработка перехода через 0/360
+                if(diff > 180) {
+                    diff -= 360; // Пример: 10 - 350 = -340 → корректно -20
+                } else if(diff < -180) {
+                    diff += 360; // Пример: 350 - 10 = 340 → корректно +20
+                }
+
+                callback(new_angle, diff);
                 old_angle = angle;
             }
-            usleep(50000); // 5 мс
+            usleep(50000);
         }
 
         close(_as5600_file);

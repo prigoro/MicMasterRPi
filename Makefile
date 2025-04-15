@@ -30,6 +30,7 @@ bindir          ?= $(prefix)/bin
 MAINSRC         = ./main.cpp
 DRIVERSRC       = ./utils/board_init.cpp
 GUISRC          = ./gui/gui.cpp 
+GUISRC_T1       = ./gui/gui_type1.cpp 
 WS281X_SRC      = ./rpi_ws281x/ws2811.c  
 WS281X_mailbox_SRC  = ./rpi_ws281x/mailbox.c 
 WS281X_pwm_SRC      = ./rpi_ws281x/pwm.c 
@@ -50,7 +51,7 @@ include $(LVGL_DIR)/lvgl/lvgl.mk
 
 # Cписки для C и C++ исходников
 C_LYBS        = $(WS281X_SRC) $(WS281X_mailbox_SRC) $(WS281X_pwm_SRC) $(WS281X_dma_SRC) $(WS281X_rpihw_SRC) $(WS281X_pcm_SRC)
-CPP_SRCS        = $(MAINSRC) $(DRIVERSRC) $(GUISRC) $(UTILS_LEDDRV_SRC) $(UTILS_AS5600DRV_SRC) $(UTILS_LOGING_SRC) $(SCR_PROJECTS_SRC)
+CPP_SRCS        = $(MAINSRC) $(DRIVERSRC) $(GUISRC) $(GUISRC_T1) $(UTILS_LEDDRV_SRC) $(UTILS_AS5600DRV_SRC) $(UTILS_LOGING_SRC) $(SCR_PROJECTS_SRC)
 
 OBJEXT          ?= .o
 

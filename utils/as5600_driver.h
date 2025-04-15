@@ -9,10 +9,10 @@ extern "C" {
 
 // void as5600_run();
 void AS5600_stop_th();
-void AS5600_th(std::function<void(int, bool)> callback);
+void AS5600_th(std::function<void(int, int)> callback);
 
 // Пользовательская функция (колбэк)
-// auto callback1 = [](int angle, bool direction) {
+// auto callback1 = [](int angle, int iterator) {
 //     std::cout << "CB1 Угол: " << angle << " градусов. Направление: " << (direction ? "+" : "-") << std::endl;
 // };
 
@@ -31,7 +31,7 @@ class Encoder {
   public:
     Encoder();
     ~Encoder();
-    void run(std::function<void(int, bool)> callback);
+    void run(std::function<void(int, int)> callback);
     void stop();
 };
 
